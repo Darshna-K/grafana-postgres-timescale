@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    container_name: c_timescaledb
+    environment:
+       POSTGRES_PASSWORD: Admin123
+       POSTGRES_USER: Admin
+       POSTGRES_DB: demo_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: c_grafana
+    environment:
+       GF_SECURITY_ADMIN_USER: admin
+       GF_SECURITY_ADMIN_PASSWORD: admin
+    ports:
+      - "3002:3000"
+    depends_on:
+      - timescaledb
+
+volumes:
+  timescaledb_data:
+  grafana_data:
+
